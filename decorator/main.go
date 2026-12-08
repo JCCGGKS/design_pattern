@@ -25,6 +25,7 @@ func (c *OriginCoffee) makeCoffee() {
 }
 
 // 静态判断原对象是否完全实现原始功能
+var _ Coffee = &OriginCoffee{}
 
 // 加一装饰器
 type MilkCoffee struct {
@@ -61,15 +62,15 @@ func (c *SugarMilkCoffee) makeCoffee() {
 func main() {
 	ori := NewOriginCoffee()
 	ori.makeCoffee()
-	milk:=NewMilkCoffee(ori)
+	milk := NewMilkCoffee(ori)
 	milk.makeCoffee()
-	smilk:=NewSugarMilkCoffee(milk)
+	smilk := NewSugarMilkCoffee(milk)
 	smilk.makeCoffee()
 }
 
 /*
 运行结果
-原始咖啡  
-原始咖啡  加牛奶 
+原始咖啡
+原始咖啡  加牛奶
 原始咖啡  加牛奶 加糖
 */
