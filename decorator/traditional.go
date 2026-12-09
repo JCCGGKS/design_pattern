@@ -1,9 +1,10 @@
-package main
+package decorator
 
 import "fmt"
 
-// 装饰器模式 - 通过排列组合的方式，在不修改原对象和继承关系的前提下动态增强对象
-// 缺点：派生出的装饰器会很多
+// 经典 GoF 版装饰者模式：类包类。
+// 通过排列组合的方式，在不修改原对象和继承关系的前提下动态增强对象。
+// 缺点：派生出的装饰器类会很多。
 
 // 原始功能 - 接口
 type Coffee interface {
@@ -58,19 +59,3 @@ func (c *SugarMilkCoffee) makeCoffee() {
 	c.Coffee.makeCoffee()
 	fmt.Printf("%s ", "加糖")
 }
-
-func main() {
-	ori := NewOriginCoffee()
-	ori.makeCoffee()
-	milk := NewMilkCoffee(ori)
-	milk.makeCoffee()
-	smilk := NewSugarMilkCoffee(milk)
-	smilk.makeCoffee()
-}
-
-/*
-运行结果
-原始咖啡
-原始咖啡  加牛奶
-原始咖啡  加牛奶 加糖
-*/
